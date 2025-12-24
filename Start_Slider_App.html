@@ -1031,7 +1031,7 @@
 
     <div class="container">
         <div class="header">
-            <h1>Video Comparison Slider V11 : <a href="https://www.patreon.com/posts/133935178">patreon.com/posts/133935178</a></h1>
+            <h1>Video Comparison Slider V12 : <a href="https://www.patreon.com/posts/133935178">patreon.com/posts/133935178</a></h1>
             <p>Compare two videos side by side with an interactive slider</p>
         </div>
 
@@ -1215,6 +1215,7 @@
                 this.errorMessage = document.getElementById('errorMessage');
                 this.loopCheckbox = document.getElementById('loopCheckbox');
                 this.videoGallery = document.getElementById('videoGallery');
+                this.videoRightWrapper = this.videoContainer ? this.videoContainer.querySelector('.video-right') : null;
                 
                 // Control elements
                 this.playPauseBtn = document.getElementById('playPauseBtn');
@@ -1263,6 +1264,8 @@
                 this.isDraggingPan = false; // Flag for panning
                 this.lastPanX = 0; // Last pan position X
                 this.lastPanY = 0; // Last pan position Y
+                this.dragRect = null;
+                this.zoomIndicatorTimeout = null;
             }
 
             setupEventListeners() {
@@ -1674,6 +1677,9 @@
             }
 
             removeVideo(videoId) {
+                const removedVideo = this.videos.find(vid => vid.id == videoId);
+                const removedBlobUrl = removedVideo && removedVideo.type === 'file' ? removedVideo.src : null;
+
                 this.videos = this.videos.filter(vid => vid.id != videoId);
                 
                 // Update current selections if removed
@@ -1683,6 +1689,20 @@
                 if (this.currentRightVideo && this.currentRightVideo.id == videoId) {
                     this.currentRightVideo = null;
                 }
+
+                // If a removed blob URL is still loaded in either player, clear it before revoking
+                if (removedBlobUrl) {
+                    if (this.video1 && this.video1.src === removedBlobUrl) {
+                        try { this.video1.pause(); } catch (e) {}
+                        this.video1.removeAttribute('src');
+                        this.video1.load();
+                    }
+                    if (this.video2 && this.video2.src === removedBlobUrl) {
+                        try { this.video2.pause(); } catch (e) {}
+                        this.video2.removeAttribute('src');
+                        this.video2.load();
+                    }
+                }
                 
                 this.updateVideoGallery();
                 this.updateVideoSelectors();
@@ -1691,6 +1711,11 @@
                 
                 // Auto-select new videos if needed
                 this.autoSelectVideos();
+
+                // Prevent memory leaks from file-based videos
+                if (removedBlobUrl) {
+                    URL.revokeObjectURL(removedBlobUrl);
+                }
             }
 
             setVideoSource(videoNumber, src) {
@@ -1719,38 +1744,64 @@
 
             // Windows-style natural sorting for consistent file ordering
             naturalSort(a, b) {
-                const nameA = a.name || '';
-                const nameB = b.name || '';
-                
-                // Split strings into parts with numeric and non-numeric segments
+                const nameA = (a?.name || '').toString();
+                const nameB = (b?.name || '').toString();
+
+                // Special rule for numeric filenames:
+                // - Primary sort by leading number
+                // - Within same leading number: prefer plain "N.ext" before "N_####.ext"
+                // - Then sort by the numeric suffix after "_" (or space/dash)
+                const parse = (name) => {
+                    const match = name.trim().match(/^(\d+)(?:[_\s-]+(\d+))?/);
+                    if (!match) return null;
+                    const base = parseInt(match[1], 10);
+                    const suffix = match[2] !== undefined ? parseInt(match[2], 10) : null;
+                    return { base, suffix, hasSuffix: match[2] !== undefined };
+                };
+
+                const parsedA = parse(nameA);
+                const parsedB = parse(nameB);
+
+                if (parsedA && parsedB) {
+                    if (parsedA.base !== parsedB.base) return parsedA.base - parsedB.base;
+
+                    // Prefer plain "N.ext" before "N_####.ext"
+                    if (parsedA.hasSuffix !== parsedB.hasSuffix) {
+                        return parsedA.hasSuffix ? 1 : -1;
+                    }
+
+                    // Both have suffix -> compare suffix numerically
+                    if (parsedA.hasSuffix && parsedB.hasSuffix && parsedA.suffix !== parsedB.suffix) {
+                        return parsedA.suffix - parsedB.suffix;
+                    }
+                } else if (parsedA && !parsedB) {
+                    return -1;
+                } else if (!parsedA && parsedB) {
+                    return 1;
+                }
+
+                // Fallback: split into numeric/non-numeric segments (Windows-like natural sort)
                 const partsA = nameA.match(/(\d+|\D+)/g) || [];
                 const partsB = nameB.match(/(\d+|\D+)/g) || [];
-                
+
                 const maxLength = Math.max(partsA.length, partsB.length);
-                
                 for (let i = 0; i < maxLength; i++) {
                     const partA = partsA[i] || '';
                     const partB = partsB[i] || '';
-                    
-                    // Check if both parts are numeric
+
                     const numA = parseInt(partA, 10);
                     const numB = parseInt(partB, 10);
-                    
+
                     if (!isNaN(numA) && !isNaN(numB)) {
-                        // Numeric comparison
-                        if (numA !== numB) {
-                            return numA - numB;
-                        }
+                        if (numA !== numB) return numA - numB;
                     } else {
-                        // String comparison (case-insensitive)
                         const comparison = partA.toLowerCase().localeCompare(partB.toLowerCase());
-                        if (comparison !== 0) {
-                            return comparison;
-                        }
+                        if (comparison !== 0) return comparison;
                     }
                 }
-                
-                return 0;
+
+                // Final tie-breaker to keep ordering stable
+                return nameA.toLowerCase().localeCompare(nameB.toLowerCase());
             }
 
             async compareVideos() {
@@ -1881,13 +1932,14 @@
             startDragging(e) {
                 e.preventDefault();
                 this.isDragging = true;
+                this.dragRect = this.videoContainer ? this.videoContainer.getBoundingClientRect() : null;
                 this.handleDragging(e);
             }
 
             handleDragging(e) {
                 if (!this.isDragging) return;
 
-                const rect = this.videoContainer.getBoundingClientRect();
+                const rect = this.dragRect || this.videoContainer.getBoundingClientRect();
                 const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
                 
                 // Adjust for zoom and pan transforms
@@ -1899,6 +1951,7 @@
 
             stopDragging() {
                 this.isDragging = false;
+                this.dragRect = null;
             }
 
             updateSliderPosition(percentage) {
@@ -1908,8 +1961,10 @@
                 this.sliderContainer.style.left = `${percentage}%`;
                 
                 // Update clip path for right video
-                const videoRight = document.querySelector('.video-right');
-                videoRight.style.clipPath = `polygon(${percentage}% 0%, 100% 0%, 100% 100%, ${percentage}% 100%)`;
+                const videoRight = this.videoRightWrapper || document.querySelector('.video-right');
+                if (videoRight) {
+                    videoRight.style.clipPath = `polygon(${percentage}% 0%, 100% 0%, 100% 100%, ${percentage}% 100%)`;
+                }
             }
 
             async togglePlayPause() {
@@ -2279,7 +2334,10 @@
                 this.zoomIndicator.classList.add('visible');
                 
                 // Hide zoom indicator after 2 seconds
-                setTimeout(() => {
+                if (this.zoomIndicatorTimeout) {
+                    clearTimeout(this.zoomIndicatorTimeout);
+                }
+                this.zoomIndicatorTimeout = setTimeout(() => {
                     this.zoomIndicator.classList.remove('visible');
                 }, 2000);
             }
