@@ -1,110 +1,132 @@
+<!-- SECOURSES:START -->
+<div align="center">
 
-# Video & Image Comparison Slider Applications
+# Video Comparison Slider and Image Comparison Slider for Your Browser
 
-## Supports multiple image and multiple videos upload as batch and live compare with zoom in feature
+**Compare two videos in sync, or any pair from a batch of images, with a draggable slider and zoom. Two light local apps that open in your browser.**
 
-# Only Patreon users are allowed to use please obtain zip file from : https://www.patreon.com/posts/video-comparison-133935178
+<a href="https://www.patreon.com/posts/133935178"><img src="https://img.shields.io/badge/Patreon-Get%20the%20files-F96854?style=for-the-badge&amp;logo=patreon&amp;logoColor=white" alt="Video and Image Comparison Slider Apps With Batch Upload and Zoom"></a>
+<a href="https://furkangozukara.com/apps/video-and-image-comparison-slider-apps-with-batch-upload-and-zoom/"><img src="https://img.shields.io/badge/Guide-furkangozukara.com-0EA5E9?style=for-the-badge&amp;logo=readthedocs&amp;logoColor=white" alt="Guide on furkangozukara.com"></a>
+<a href="https://www.youtube.com/@SECourses"><img src="https://img.shields.io/badge/YouTube-SECourses-C50C0C?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="SECourses video tutorial on YouTube"></a>
+<a href="https://discord.com/servers/software-engineering-courses-secourses-772774097734074388"><img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="SECourses Discord community"></a>
 
-## Only for Patreon subscribers : https://www.patreon.com/posts/video-comparison-133935178
+</div>
+
+> [!IMPORTANT]
+> **Made for SECourses Patreon members.** Get the 1-click installer, the files and every update from this Patreon post: **[Video and Image Comparison Slider Apps With Batch Upload and Zoom](https://www.patreon.com/posts/133935178)**
+>
+> Not a member, or want to use it in another way? Ask me through [the About page of furkangozukara.com](https://furkangozukara.com/about/).
+
+These two small apps put a before and an after on top of each other, with a line you drag between them. The video app keeps both clips on the same frame, and the image app works like imgsli with your files on your own computer.
+
+Dr. Furkan Gözükara made them to judge upscalers, video models and training results for SECourses. The files load straight into your browser, so there is no upload to wait for and no size limit of a website.
+
+## What you get
+
+- Two videos that play, pause and seek together
+- Many images or videos on each side, with instant switching
+- Zoom and pan on both sides at once
+- Fullscreen, keyboard shortcuts and touch support
+- Light and dark theme
+- Uploaded files sorted by name, so pairs are easy to find
+
+## Screenshots
+
+**Video comparison slider**
 
 ![screencapture-file-E-Ultimate-Video-Processing-v1-Video-Comparison-Slider-Video-Comparison-Slider-Start-Slider-App-html-2025-07-12-04_45_06](https://github.com/user-attachments/assets/77636119-b7e4-4409-86a8-2a7ea058b6c7)
 
-<img width="3840" height="5189" alt="screencapture-file-E-Ultimate-Video-Processing-v1-Video-Comparison-Slider-Video-Comparison-Slider-Image-Comparison-Slider-html-2025-07-12-04_30_24" src="https://github.com/user-attachments/assets/2ea0d4f4-ac31-4f9a-817a-23b0a75204ed" />
+**Image comparison slider**
 
-This repository contains two powerful comparison tools for multimedia content:
+<img width="3840" height="5189" alt="Image comparison slider with several uploaded pictures on each side" src="https://github.com/user-attachments/assets/2ea0d4f4-ac31-4f9a-817a-23b0a75204ed" />
 
-## 1. Video Comparison Slider (`Start_Slider_App.html`)
+## Compare two videos
 
-A sophisticated video comparison application that allows you to compare two videos side-by-side with an interactive slider.
+Open `Start_Slider_App.html` in your browser.
 
-### Features:
-- **Dual Video Upload**: Support for both file uploads and URL inputs
-- **Real-time Synchronization**: Videos play in perfect sync
-- **Interactive Slider**: Drag to reveal more of either video
-- **Zoom & Pan**: Zoom in/out and pan around videos for detailed comparison
-- **Fullscreen Mode**: Toggle fullscreen for immersive viewing
-- **Video Controls**: Play, pause, seek, mute, and loop controls
-- **Keyboard Shortcuts**: Space (play/pause), F (fullscreen), arrow keys (seek), +/- (zoom)
-- **Mobile Support**: Touch gestures for mobile devices
-- **Loop Control**: Option to loop videos continuously
+1. Upload your videos, or paste direct links to them.
+2. Check the preview, which shows the name, length and resolution of each file.
+3. Click **Compare Videos** and drag the slider.
 
-### Usage:
-1. Open `Start_Slider_App.html` in your browser
-2. Upload or enter URLs for two videos
-3. Click "Compare Videos"
-4. Use the slider to compare the videos side-by-side
+- Both videos play in sync, with play, pause, seek and mute for the pair.
+- They loop until you clear the loop box.
+- Zoom in and move around the picture to inspect one spot.
+- Upload several videos and change the pair while you compare.
 
-## 2. Image Comparison Slider (`Image_Comparison_Slider.html`)
+| Key | Action |
+|---|---|
+| Space | Play or pause |
+| F | Fullscreen |
+| Arrow keys | Seek |
+| + and - | Zoom |
 
-A comprehensive image comparison application similar to imgsli, supporting multiple image uploads and easy switching between comparisons.
+## Compare images
 
-### Features:
-- **Multiple Image Upload**: Upload multiple images to each side
-- **Drag & Drop Support**: Drag images directly into the upload zones
-- **URL Support**: Load images from URLs
-- **Dropdown Selection**: Easy switching between uploaded images (like imgsli)
-- **Interactive Slider**: Drag to reveal more of either image
-- **Advanced Zoom**: Zoom up to 500% with smooth panning
-- **Image Management**: Remove unwanted images with one click
-- **Fullscreen Mode**: Toggle fullscreen for detailed comparison
-- **Image Information**: View image names and file sizes
-- **Keyboard Shortcuts**: F (fullscreen), +/- (zoom), arrow keys (slider)
-- **Mobile Support**: Touch gestures and pinch-to-zoom
-- **Responsive Design**: Works on desktop and mobile devices
+Open `Image_Comparison_Slider.html` in your browser.
 
-### Usage:
-1. Open `Image_Comparison_Slider.html` in your browser
-2. Upload multiple images to left and right sides (drag & drop or file selection)
-3. Use the dropdowns to select which images to compare
-4. Click "Compare Images"
-5. Use the slider to compare the images side-by-side
-6. Switch between different image pairs using the overlay dropdowns
+1. Drag pictures into the left and right side, choose files, or load them from a link.
+2. Pick one picture for each side in the dropdown lists.
+3. Click **Compare Images** and move the slider.
 
-## Technical Features
+- Zoom up to 500% with the mouse wheel and drag to pan.
+- Switch to another pair from the lists on top of the picture, without going back.
+- See file names and sizes, and remove a picture with one click.
+- F opens fullscreen, + and - zoom, and the arrow keys move the slider.
 
-Both applications include:
-- **Modern UI Design**: Clean, professional interface with smooth animations
-- **Cross-browser Compatibility**: Works in all modern browsers
-- **No External Dependencies**: Pure HTML, CSS, and JavaScript
-- **Responsive Layout**: Adapts to different screen sizes
-- **Error Handling**: Graceful error handling with user feedback
-- **Performance Optimized**: Efficient loading and rendering
+## Good uses
 
-## Browser Support
+- Original video against an AI upscaled one
+- Two compression settings of the same clip
+- Checkpoints of a LoRA training on the same prompt and seed
+- A photo before and after editing
+- Two design versions for a client
 
-- Chrome (recommended)
-- Firefox
-- Safari
-- Edge
-- Mobile browsers with touch support
+## Files in this repository
 
-## Getting Started
+| File | What it is |
+|---|---|
+| `Start_Slider_App.html` | The video comparison app |
+| `Image_Comparison_Slider.html` | The image comparison app |
+| `Launch_Image_Comparison.html` | A start page for the image app |
+| `FEATURES.md` | Notes on looping and video previews |
+| `IMAGE_COMPARISON_FEATURES.md` | All functions of the image app |
+| `SYNC-FIXES.md` | How the two videos stay in sync |
 
-Simply open either HTML file in your web browser - no installation or setup required!
+The apps are plain HTML, CSS and JavaScript with no other packages. They work in Chrome (recommended), Firefox, Safari and Edge, and with touch and pinch on a phone or tablet.
 
-## File Structure
+## Install and update
 
-```
-├── Start_Slider_App.html          # Video comparison application
-├── Image_Comparison_Slider.html   # Image comparison application
-├── README.md                      # This file
-├── FEATURES.md                    # Detailed feature documentation
-└── SYNC-FIXES.md                  # Technical documentation
-```
+Get the zip from the [comparison slider post on Patreon](https://www.patreon.com/posts/video-comparison-133935178) and double-click `Install_Update_App.bat`. You only need Git on your PC. Run the same file again to update.
 
-## Use Cases
+## 📖 Guides on furkangozukara.com
 
-### Video Comparison:
-- Before/after video comparisons
-- Video quality comparisons
-- Educational content comparison
-- A/B testing of video content
+- [Video and Image Comparison Slider Apps With Batch Upload and Zoom](https://furkangozukara.com/apps/video-and-image-comparison-slider-apps-with-batch-upload-and-zoom/): Comparison slider apps for videos and images with batch upload and live change; extremely lightweight, run locally and need only Git to install.
+- [SeedVR2 vs FlashVSR+ Video Upscaler Compared for Speed, VRAM and Quality](https://furkangozukara.com/guides/seedvr2-vs-flashvsr-video-upscaling/): SeedVR2 vs FlashVSR video upscaler compared on the same 4K job, with speed, VRAM from 8 GB, image and video strengths and the settings that matter most.
+- [Best Local Video Upscaler in 2026: A Topaz Video AI Alternative for Your PC](https://furkangozukara.com/guides/best-local-video-upscaler-topaz-alternative/): Looking for a Topaz Video AI alternative? See the best local video upscaler options for PC, which to pick for video or images, VRAM needs and installers.
+- [Captioning, Dataset and Image Processing Tools](https://furkangozukara.com/topics/dataset-tools/): Prepare training data and process images: JoyCaption and Qwen VL captioners, caption editor, batch cropping and resizing, similarity sorting, duplicate finder and class image datasets.
 
-### Image Comparison:
-- Before/after photo editing
-- Product comparison images
-- Design iterations
-- Image quality testing
-- Photography comparisons
+## 🧩 Related SECourses apps and posts
 
-Both tools are perfect for content creators, developers, designers, and anyone who needs to compare visual content side-by-side. 
+- **[SECourses Upscaler Pro: SeedVR2 & FlashVSR+ Video and Image Upscaler](https://www.patreon.com/posts/150202809)**: SECourses Upscaler Pro turns low-resolution videos and images into sharp 1080p, 2K and 4K results with nine AI engines in one standalone app. ([guide](https://furkangozukara.com/apps/secourses-upscaler-pro-seedvr2-flashvsr-video-and-image-upscaler/))
+- **[Musubi Tuner App: 1-Click LoRA & Fine-Tune Training With 435 Presets](https://www.patreon.com/posts/137551634)**: SECourses Musubi Tuner trains LoRAs and full fine-tunes of Qwen Image, Wan 2.2, FLUX 2, Z Image and LTX 2.3 on Windows or cloud GPUs with 435 ready presets. ([guide](https://furkangozukara.com/apps/musubi-tuner-app-1-click-lora-fine-tune-training-with-435-presets/))
+- **[SwarmUI Auto Installer & Ultimate Image and Video Model Downloader](https://www.patreon.com/posts/114517862)**: SwarmUI auto installer with extensions plus a unified AI models downloader for SwarmUI, ComfyUI, Automatic1111 and Forge, with 105 ready SwarmUI presets. ([guide](https://furkangozukara.com/apps/swarmui-auto-installer-ultimate-image-and-video-model-downloader/))
+
+## ❓ Questions and answers
+
+**Where can I download the video comparison slider?**
+
+The zip is attached to the [Video and Image Comparison Slider post on Patreon](https://www.patreon.com/posts/133935178).
+
+**How do I compare two videos side by side on my PC?**
+
+Open `Start_Slider_App.html`, choose both videos and click Compare Videos. They play in sync while you drag the slider over the picture.
+
+**Is there an offline alternative to imgsli?**
+
+Yes. The image app in this repository opens your pictures locally, takes several per side and zooms up to 500%.
+
+## 🔗 SECourses links
+
+[Patreon](https://www.patreon.com/c/SECourses) · [furkangozukara.com](https://furkangozukara.com/) · [YouTube](https://www.youtube.com/@SECourses) · [Discord](https://discord.com/servers/software-engineering-courses-secourses-772774097734074388) · [Stable Diffusion and generative AI hub](https://github.com/FurkanGozukara/Stable-Diffusion) · [About Dr. Furkan Gözükara](https://furkangozukara.com/about/)
+
+<!-- SECOURSES:END -->
